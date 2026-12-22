@@ -252,3 +252,154 @@ const result = arr.flatMap((num) => (num === 2 ? [2, 2] : 1));
 
 console.log(result);
 // Expected output: Array [1, 2, 2, 1]
+
+<!-- 10/13/2026 -->
+
+Research more hooks:
+- useDebounce()
+      /** Handle */
+      // import React, { useState, useEffect } from "react";
+
+      // const App = () => {
+      //   const [query, setQuery] = useState("");
+      //   const [results, setResults] = useState([]);
+
+      //   useEffect(() => {
+      //     if (query) {
+      //       fetch(`https://demo.dataverse.org/api/search?q=${query}`)
+      //         .then((res) => res.json())
+      //         .then(({ data }) => setResults(data.items));
+      //     }
+      //   }, [query]);
+
+      //   return (
+      //     <div style={{ textAlign: "center", marginTop: "50px" }}>
+      //       <h2>Search</h2>
+      //       <input
+      //         type="text"
+      //         value={query}
+      //         onChange={(e) => setQuery(e.target.value)}
+      //         placeholder="Type to search..."
+      //       />
+      //       <ul>
+      //         {results.map((item, index) => (
+      //           <li key={index}>{item.name}</li>
+      //         ))}
+      //       </ul>
+      //     </div>
+      //   );
+      // };
+
+      // export default App;
+
+      ***********************************************
+      // Benefits:
+      /**
+       * Giảm số lần gọi API: Yêu cầu chỉ được gửi đi khi người dùng ngừng gõ, giúp giảm các cuộc gọi không cần thiết
+       * Cải thiện hiệu suất: ngăn chặn việc cập nhật trạng thái nhiều lần và render lại UI không cần thiết
+       * Tái sử dụng: Hook useDebounce có thể được tái sử dụng trong nhiều thành phần khác nhau.
+       */ 
+
+      /** Create hook useDebounce and reuse */
+      // import { useState, useEffect } from "react";
+
+      // const useDebounce = (value, delay) => {
+      //   const [debouncedValue, setDebouncedValue] = useState(value);
+
+      //   useEffect(() => {
+      //     const handler = setTimeout(() => {
+      //       setDebouncedValue(value);
+      //     }, delay);
+      //     return () => {
+      //       clearTimeout(handler);
+      //     };
+      //   }, [value, delay]);
+
+      //   return debouncedValue;
+      // };
+
+      // export default useDebounce;
+
+
+      /* Use hook useDebounce */
+
+      // import React, { useState } from "react";
+      // import useDebounce from "./useDebounce";
+
+      // const items = Array.from({ length: 10000 }, (_, i) => `Item ${i + 1}`);
+
+      // const FilterComponent = () => {
+      //   const [filter, setFilter] = useState("");
+      //   const debouncedFilter = useDebounce(filter, 400);
+
+      //   const filteredItems = items.filter((item) =>
+      //     item.toLowerCase().includes(debouncedFilter.toLowerCase())
+      //   );
+
+      //   return (
+      //     <div>
+      //       <input
+      //         type="text"
+      //         value={filter}
+      //         onChange={(e) => setFilter(e.target.value)}
+      //         placeholder="Filter items..."
+      //       />
+      //       <p>Results: {filteredItems.length}</p>
+      //     </div>
+      //   );
+      // };
+
+      // export default FilterComponent;
+
+      //Doc follow: https://viblo.asia/p/hook-usedebounce-trong-react-y3RL1wZn4ao
+
+- useLocalStorage() {}
+- useToggle() {}
+- useFetch() {}
+
+Research about: Form & validate:
+- React Hook Form
+- Zod
+
+<!-- 'use client';
+
+import { useEffect, useState } from 'react';
+
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T,
+) {
+  const [value, setValue] = useState<T>(initialValue);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Đọc dữ liệu đã lưu khi component được mount
+  useEffect(() => {
+    try {
+      const savedValue = window.localStorage.getItem(key);
+
+      if (savedValue !== null) {
+        setValue(JSON.parse(savedValue) as T);
+      }
+    } catch (error) {
+      console.error('Không thể đọc localStorage:', error);
+    } finally {
+      setIsLoaded(true);
+    }
+  }, [key]);
+
+  // Chỉ ghi sau khi đã đọc xong dữ liệu ban đầu
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    try {
+      window.localStorage.setItem(
+        key,
+        JSON.stringify(value),
+      );
+    } catch (error) {
+      console.error('Không thể ghi localStorage:', error);
+    }
+  }, [key, value, isLoaded]);
+
+  return [value, setValue, isLoaded] as const;
+} -->

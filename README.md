@@ -363,43 +363,4 @@ Research about: Form & validate:
 
 <!-- 'use client';
 
-import { useEffect, useState } from 'react';
-
-export function useLocalStorage<T>(
-  key: string,
-  initialValue: T,
-) {
-  const [value, setValue] = useState<T>(initialValue);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  // Đọc dữ liệu đã lưu khi component được mount
-  useEffect(() => {
-    try {
-      const savedValue = window.localStorage.getItem(key);
-
-      if (savedValue !== null) {
-        setValue(JSON.parse(savedValue) as T);
-      }
-    } catch (error) {
-      console.error('Không thể đọc localStorage:', error);
-    } finally {
-      setIsLoaded(true);
-    }
-  }, [key]);
-
-  // Chỉ ghi sau khi đã đọc xong dữ liệu ban đầu
-  useEffect(() => {
-    if (!isLoaded) return;
-
-    try {
-      window.localStorage.setItem(
-        key,
-        JSON.stringify(value),
-      );
-    } catch (error) {
-      console.error('Không thể ghi localStorage:', error);
-    }
-  }, [key, value, isLoaded]);
-
-  return [value, setValue, isLoaded] as const;
-} -->
+change text
